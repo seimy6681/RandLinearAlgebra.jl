@@ -7,11 +7,15 @@ import StatsBase: ProbabilityWeights, sample, sample!, wsample!
 import Random: bitrand, rand!, randn!
 import SparseArrays: SparseMatrixCSC, SparseVector, nonzeros, nzrange, rowvals, sparse, sprandn, spzeros
 
+import Lux: @compact, AbstractLuxLayer, setup_default, Dense
+
 # Include the files correspoding to the top-level techniques
 include("Compressors.jl")
 include("Solvers.jl")
 include("Approximators.jl")
 include("helpers/mul_dim_checks.jl")
+
+include("helpers/attention_lux.jl")
 
 # Export Approximator types and functions
 export Approximator, ApproximatorRecipe, ApproximatorAdjoint
@@ -70,4 +74,8 @@ export complete_approximator_error, compute_approximator_error, compute_approxim
 export Selector, SelectorRecipe
 export LUPP, LUPPRecipe, QRCP, QRCPRecipe
 export complete_selector, update_selector!, select_indices!
+
+# Export Attention Layer
+export RandomizedAttention
+
 end #module
