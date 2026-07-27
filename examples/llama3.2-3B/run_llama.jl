@@ -22,8 +22,7 @@ cache_file = "llama3_ps.jld2"
 
 
 config_file = "config.json"
-hf_token = get(ENV, "HF_TOKEN", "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")
-# hf_token = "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"
+hf_token = get(ENV, "HF_TOKEN", "")
 auth_headers = ["Authorization" => "Bearer $hf_token"]
 repo_id = "meta-llama/Llama-3.2-3B"
 
